@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ULTIMATE CULTURE | ЛР14</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 40px auto; padding: 20px; background: #f5f0e6; }
+        .form-group { margin: 15px 0; }
+        input, select, textarea { width: 100%; padding: 8px; margin: 5px 0; }
+        button { padding: 10px 20px; margin: 5px; background: #8b7355; color: white; border: none; }
+        .nav { margin-top: 30px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+    <h2>ULTIMATE CULTURE - Опрос</h2>
+    
+    <form id="survey">
+        <div class="form-group">
+            <label>Имя:</label>
+            <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+            <label>Любимый кофе:</label>
+            <select id="coffee">
+                <option>Арабика</option>
+                <option>Робуста</option>
+                <option>Колумбия</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Чашек в день:</label>
+            <input type="number" id="cups" min="1" max="10" required>
+        </div>
+        
+        <button type="button" onclick="submitForm()">Отправить</button>
+        <button type="button" onclick="resetForm()">Сбросить</button>
+        <button type="button" onclick="openInfo()">Открыть инфо</button>
+    </form>
+    
+    <div class="nav">
+        <a href="javascript:void(0)" onclick="goBack()">← Назад</a>
+        <a href="javascript:void(0)" onclick="goForward()">Вперед →</a>
+    </div>
+    
+    <p style="margin-top: 20px; font-size: 12px;">
+        URL: <span id="url"></span> | 
+        Окно: <span id="size"></span>
+    </p>
+
+    <script>
+        // 1. WINDOW объект
+        function openInfo() {
+            let win = window.open('', 'info', 'width=400,height=300');
+            win.document.write('<h3>Кофейная информация</h3><p>Лучший кофе - в ULTIMATE CULTURE!</p>');
+        }
+        
+        // 2. LOCATION объект
+        document.getElementById('url').textContent = location.pathname;
+        
+        // 3. HISTORY объект
+        function goBack() {
+            if (confirm('Назад?')) history.back();
+        }
+        function goForward() {
+            if (confirm('Вперед?')) history.forward();
+        }
+        
+        // 4. DOCUMENT объект
+        function submitForm() {
+            let name = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let coffee = document.getElementById('coffee').value;
+            let cups = document.getElementById('cups').value;
+            
+            if (!name || !email || !cups) {
+                alert('Заполните все поля!');
+                return;
+            }
+            
+            // Открываем новое окно с результатами
+            let resultWin = window.open('', 'results', 'width=500,height=400');
+            resultWin.document.write(`
+                <h2>Результаты опроса</h2>
+                <p><strong>Имя:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Кофе:</strong> ${coffee}</p>
+                <p><strong>Чашек/день:</strong> ${cups}</p>
+                <button onclick="window.close()">Закрыть</button>
+            `);
+            
+            // Добавляем в историю
+            history.pushState({form: 'submitted'}, 'Опрос', '?submitted=true');
+        }
+        
+        function resetForm() {
+            document.getElementById('survey').reset();
+        }
+        
+        // Информация о размере окна
+        function updateSize() {
+            document.getElementById('size').textContent = 
+                window.innerWidth + 'x' + window.innerHeight;
+        }
+        window.addEventListener('resize', updateSize);
+        updateSize();
+        
+        // Приветствие
+        window.onload = function() {
+            setTimeout(() => alert('Добро пожаловать в ULTIMATE CULTURE!'), 300);
+        };
+    </script>
+</body>
+</html>
